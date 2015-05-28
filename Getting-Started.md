@@ -11,9 +11,9 @@ To start working with HebMorph using your local Elasticsearch instance:
 https://download.elastic.co/elasticsearch/elasticsearch/elasticsearch-1.5.2.zip
 
 Install the Hebrew analysis plugin using the following command:
-
+```
 ~/elasticsearch-1.5.2$ bin/plugin --install analysis-hebrew --url https://bintray.com/artifact/download/synhershko/elasticsearch-analysis-hebrew/elasticsearch-analysis-hebrew-1.7.zip
-
+```
 * Download Hebrew dictionary files. Open-sourced hspell files can be downloaded from https://github.com/synhershko/HebMorph/tree/master/hspell-data-files
 You will need to tell elasticsearch where the dictionary is located. this is done by adding the following line to elasticsearch.yml file:
 ```
@@ -21,9 +21,9 @@ You will need to tell elasticsearch where the dictionary is located. this is don
 ```
 
 * Run elasticsearch (make sure to change configurations like cluster.name before if needed):
-
+```
 ~/elasticsearch-1.5.2$ bin/elasticsearch
-
+```
 * Elasticsearch is now available to use via REST over HTTP on http://localhost:9200/. Use your preferred REST client, or the Sense UI for easier interaction with Elasticsearch. Read more about it here: http://code972.com/blog/2014/11/76-elasticsearch-one-tip-a-day-the-sense-ui
 
 * Use "hebrew" as an analyzer name for fields containing Hebrew text. This will index them in a proper way for Hebrew texts. Consult with Elasticsearch's documentation for more guidance, in particular:
