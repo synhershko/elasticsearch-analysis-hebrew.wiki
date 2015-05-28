@@ -6,19 +6,23 @@ Both HebMorph and this analysis plugin are provided under the AGPL3 license.
 
 To start working with HebMorph using your local Elasticsearch instance:
 
-* Download Elasticsearch 1.3.2 if you don't have it yet and install the hebmorph analysis plugin:
+* Download Elasticsearch 1.5.2 if you don't have it yet and install the hebmorph analysis plugin:
 
-https://download.elasticsearch.org/elasticsearch/elasticsearch/elasticsearch-1.3.2.zip
-
-(Support for newer versions is upcoming)
+https://download.elastic.co/elasticsearch/elasticsearch/elasticsearch-1.5.2.zip
 
 Install the Hebrew analysis plugin using the following command:
 
-~/elasticsearch-1.3.2$ bin/plugin --install analysis-hebrew --url http://dl.bintray.com/synhershko/HebMorph/elasticsearch-analysis-hebrew-1.5.zip
+~/elasticsearch-1.5.2$ bin/plugin --install analysis-hebrew --url https://bintray.com/artifact/download/synhershko/elasticsearch-analysis-hebrew/elasticsearch-analysis-hebrew-1.7.zip
+
+* Download Hebrew dictionary files. Open-sourced hspell files can be downloaded from https://github.com/synhershko/HebMorph/tree/master/hspell-data-files
+You will need to tell elasticsearch where the dictionary is located. this is done by adding the following line to elasticsearch.yml file:
+```
+    hebrew.dict.path: /PATH/TO/HSPELL/FOLDER/
+```
 
 * Run elasticsearch (make sure to change configurations like cluster.name before if needed):
 
-~/elasticsearch-1.3.2$ bin/elasticsearch
+~/elasticsearch-1.5.2$ bin/elasticsearch
 
 * Elasticsearch is now available to use via REST over HTTP on http://localhost:9200/. Use your preferred REST client, or the Sense UI for easier interaction with Elasticsearch. Read more about it here: http://code972.com/blog/2014/11/76-elasticsearch-one-tip-a-day-the-sense-ui
 
@@ -49,4 +53,4 @@ Because Hebrew uses quote marks to mark acronyms, it is recommended to use the m
 
 To see an example of the laser-beam approach search for Hebrew in action see: See http://code972.com/blog/2013/12/673-hebrew-search-done-right . The method shown there uses the "hebrew" analyzer for indexing and "hebrew_query" for searches, with lemmatization-locking powered by a powerful UI.
 
-* Work is under way to provide an even better Hebrew search experience, using a new properiatry dictionary containing more modern words and many long awaited fixes, as well as many performance tweaks.
+* Hebmorph is released open-sourced, alongside with hspell dictionary files. The Commercial option will grant you further support in making Hebrew search even better, and it comes with a proprietary dictionary. For more information, check out http://code972.com/hebmorph.
