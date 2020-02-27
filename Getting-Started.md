@@ -14,6 +14,12 @@ Install the Hebrew analysis plugin using the following command:
 ```
 ~/elasticsearch-1.5.2$ bin/plugin --install analysis-hebrew --url https://bintray.com/artifact/download/synhershko/elasticsearch-analysis-hebrew/elasticsearch-analysis-hebrew-1.7.zip
 ```
+
+On Windows:
+```
+E:\ES\7.6.0\bin>elasticsearch-plugin  install  https://bintray.com/artifact/download/synhershko/elasticsearch-analysis-hebrew/elasticsearch-analysis-hebrew-1.7.zip
+```
+
 * Download Hebrew dictionary files. Open-sourced hspell files can be downloaded from https://github.com/synhershko/HebMorph/tree/master/hspell-data-files
 You will need to tell elasticsearch where the dictionary is located. this is done by adding the following line to elasticsearch.yml file:
 ```
